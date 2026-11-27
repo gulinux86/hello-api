@@ -17,6 +17,8 @@ push to main ─▶ ci-templates service-release: build ▶ test ▶ scan ▶ pu
 
 On SIGTERM it reports not-ready, finishes in-flight requests within 15s and exits.
 
+Released first on 2026-11-27, onboarded by app-gitops#7 and platform-gitops#27.
+
 ## What the platform expects of a service
 
 - **Listens on 8080**, the service chart's default port.
