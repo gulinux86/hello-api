@@ -1,0 +1,15 @@
+# This repository in the platform's catalog (Backstage, GitHub discovery).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: hello-api
+  description: "The reference service: the smallest one that goes through the whole platform."
+  annotations:
+    github.com/project-slug: gulinux86/hello-api
+    argocd/app-name: app-hello-api
+    backstage.io/kubernetes-namespace: app-hello-api
+    backstage.io/kubernetes-label-selector: app.kubernetes.io/name=hello-api
+spec:
+  type: service
+  owner: platform
+  lifecycle: production
