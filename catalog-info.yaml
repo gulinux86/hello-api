@@ -1,4 +1,4 @@
-# This repository in the platform's catalog (Backstage, GitHub discovery).
+# This service in the platform's catalog (Backstage, GitHub discovery).
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
@@ -8,8 +8,38 @@ metadata:
     github.com/project-slug: gulinux86/hello-api
     argocd/app-name: app-hello-api
     backstage.io/kubernetes-namespace: app-hello-api
+    # The Kubernetes plugin finds the service's objects by this label (the chart sets it).
     backstage.io/kubernetes-label-selector: app.kubernetes.io/name=hello-api
+    backstage.io/techdocs-ref: dir:.
+  # The local links assume the usual port-forwards: Argo CD 8080 (svc port 80),
+  # Grafana 3000, Kiali 20001.
+  links:
+    - url: http://localhost:8080/applications/argocd/app-hello-api
+      title: Argo CD
+      icon: dashboard
+    - url: http://localhost:3000/d/85a562078cdf77779eaa1add43ccec1e/?var-namespace=app-hello-api
+      title: Grafana — CPU e memória
+      icon: dashboard
+    - url: http://localhost:20001/kiali/console/graph/namespaces/?namespaces=app-hello-api
+      title: Kiali — tráfego
+      icon: dashboard
+    - url: https://github.com/gulinux86/hello-api/actions
+      title: Pipeline (GitHub Actions)
+      icon: github
+    - url: https://github.com/gulinux86/app-gitops/pulls?q=is%3Apr+head%3Arelease%2Fhello-api%2F
+      title: Releases (PRs no app-gitops)
+      icon: github
+    - url: https://github.com/gulinux86/app-gitops/blob/main/apps/hello-api/values.yaml
+      title: Como roda (values.yaml)
+      icon: github
+    - url: https://github.com/gulinux86/platform-gitops/blob/main/tenants/registry/hello-api.yaml
+      title: O que pode fazer (tenant)
+      icon: github
 spec:
   type: service
   owner: platform
   lifecycle: production
+  system: services
+  dependsOn:
+    - component:default/app-gitops
+    - component:default/ci-templates
