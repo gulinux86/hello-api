@@ -8,6 +8,9 @@ metadata:
     github.com/project-slug: gulinux86/hello-api
     argocd/app-name: app-hello-api
     backstage.io/kubernetes-namespace: app-hello-api
+    # The Kiali tab: this namespace's mesh graph (kiali.* in Backstage's config).
+    kiali.io/provider: default
+    kiali.io/namespace: app-hello-api
     # The Kubernetes plugin finds the service's objects by this label (the chart sets it).
     backstage.io/kubernetes-label-selector: app.kubernetes.io/name=hello-api
     backstage.io/techdocs-ref: dir:.
