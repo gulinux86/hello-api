@@ -1,5 +1,7 @@
 # hello-api
 
+[Português](README.pt.md) · English
+
 The smallest service that goes through the whole platform, and the starting point for
 new ones:
 
