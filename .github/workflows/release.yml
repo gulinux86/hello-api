@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    uses: gulinux86/ci-templates/.github/workflows/service-release.yml@a0f18078a6840991f8c60cf5a15450604a73b451 # master, pre-v1
+    uses: gulinux86/ci-templates/.github/workflows/service-release.yml@4e868a9a1446b17f7fd30e73ae35e90ab96716ff # master, pre-v1
     permissions:
       contents: read
       id-token: write
